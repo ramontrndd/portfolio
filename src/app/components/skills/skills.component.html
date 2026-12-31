@@ -1,20 +1,19 @@
-<section
-  class="carousel animate__animated animate__fadeIn animate__delay-.5s"
-  (mouseover)="pauseAnimation()"
-  (mouseleave)="resumeAnimation()"
-  (focus)="pauseAnimation()"
->
-  <div class="carousel-inner" #carouselInner>
-    @for (card of cardSKills; track $index) {
-    <ng-container>
-      <article class="card">
-        <figure class="package">
-          <div class="package2">
-            <img [src]="card.image" alt="Avatar" class="image" />
-            <figcaption class="text">{{ card.title }}</figcaption>
-          </div>
-        </figure>
-      </article> </ng-container
-    >}
-  </div>
-</section>
+<div class="wrap grid">
+  @for (group of groups; track group.title) {
+  <section class="card" appReveal>
+    <h3>
+      <span class="icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path [attr.d]="group.icon" />
+        </svg>
+      </span>
+      {{ group.title }}
+    </h3>
+    <ul>
+      @for (item of group.items; track item) {
+      <li>{{ item }}</li>
+      }
+    </ul>
+  </section>
+  }
+</div>

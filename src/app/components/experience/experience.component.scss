@@ -1,11 +1,95 @@
-:host {
-  --ngx-timeline-period-inner-container: #180425;
-  --ngx-timeline-icon: rgb(65, 65, 65);
-  --ngx-timeline-line-background: #464646;
-  --ngx-timeline-flex-display-col: 49 49 0;
-  --ngx-timeline-flex-display-col-center: 2 2 0;
-  --ngx-timeline-event-background: #180527;
-  --ngx-timeline-event-divider-background: #e9e9e9;
-  --ngx-timeline-event-text-color: white;
-  font-family: 'Ubuntu', sans-serif;
+.job {
+  position: relative;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 8px 64px;
+  padding-bottom: 56px;
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  // Trilho e, por cima, o trecho já percorrido pela rolagem.
+  &::before,
+  &::after {
+    position: absolute;
+    top: 10px;
+    bottom: -10px;
+    left: 231px;
+    width: 2px;
+    background: var(--line);
+    content: '';
+  }
+
+  &::after {
+    background: var(--accent);
+    transform-origin: top;
+  }
+}
+
+.marker {
+  position: absolute;
+  z-index: 1;
+  top: 6px;
+  left: 225px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.period {
+  color: var(--muted);
+}
+
+h3 {
+  font-size: 1.35rem;
+}
+
+.role {
+  margin: 4px 0 12px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+p,
+.highlights {
+  max-width: 72ch;
+}
+
+.tags {
+  margin-top: 20px;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .job::after {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: cover 40% exit 60%;
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .job {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 32px;
+
+    &::before,
+    &::after {
+      left: 6px;
+    }
+  }
+
+  .marker {
+    left: 0;
+  }
 }

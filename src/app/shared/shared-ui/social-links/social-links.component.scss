@@ -1,0 +1,19 @@
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  border-color: #4a5f6b;
+  background: transparent;
+  color: #fff;
+
+  &:hover {
+    border-color: #fff;
+  }
+
+  &:focus-visible {
+    outline-color: #fff;
+  }
+}

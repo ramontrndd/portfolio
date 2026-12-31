@@ -1,0 +1,13 @@
+<figure>
+  <canvas
+    #canvas
+    role="img"
+    aria-label="Simulação: eventos entram em uma fila, passam por um orquestrador e seguem para validação, persistência ou S3. Os que falham vão para a DLQ e voltam para a fila."
+  ></canvas>
+  <figcaption>
+    <span>Fluxo de eventos com retry e DLQ</span>
+    @if (animated) {
+    <button type="button" (click)="burst()">Enviar 30 eventos</button>
+    }
+  </figcaption>
+</figure>

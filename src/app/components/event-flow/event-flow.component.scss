@@ -1,0 +1,45 @@
+figure {
+  margin: 0;
+}
+
+canvas {
+  display: block;
+  width: calc(100% + 32px);
+  height: 452px;
+  margin: -16px;
+}
+
+figcaption {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  color: var(--on-panel-muted);
+  font-size: 0.95rem;
+}
+
+button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #4a5f6b;
+  border-radius: var(--radius);
+  background: transparent;
+  color: #d9c59a;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+
+  &:hover {
+    border-color: #d9c59a;
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:focus-visible {
+    outline-color: #fff;
+  }
+}

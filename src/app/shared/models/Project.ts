@@ -1,9 +1,14 @@
+export interface ProjectLink {
+  kind: 'demo' | 'code';
+  text: string;
+  url: string;
+}
+
 export interface Project {
   title: string;
   image: string;
   alt: string;
   description: string;
   label: string[];
-  github: string;
-  demo: string;
+  links: ProjectLink[];
 }
