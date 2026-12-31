@@ -5,24 +5,34 @@ on:
     branches:
       - main
 
+# O token automático do GitHub precisa de escrita para publicar na branch prod.
+permissions:
+  contents: write
+
+# Se houver dois pushes seguidos, um deploy espera o outro terminar.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
+          cache: npm
 
       - name: Build Angular app to prod
-        run: npm install && npm run build:prod
+        run: npm ci && npm run build:prod
 
+      # O GitHub Pages publica o conteúdo da branch prod.
       - name: Deploy to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: dist/browser
           branch: prod
-          token: ${{ secrets.GH_TOKEN }}
