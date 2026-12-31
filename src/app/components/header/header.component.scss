@@ -1,172 +1,123 @@
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  padding: 1rem 2rem;
-  align-items: baseline;
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: block;
 }
 
-.navbar span {
-  font-family: 'Ubuntu', sans-serif;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: #16f2b3;
-  font-size: 1.5rem;
-  font-weight: bold;
+header {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+}
+
+.name {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+ul {
+  display: flex;
+  gap: 4px;
+}
+
+button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--accent);
+  }
 }
 
 .navbar-menu {
-  list-style: none;
-  display: flex;
-  gap: 1rem;
-  padding: 0;
-  margin: 0;
-  font-weight: 500;
-}
+  margin-right: -14px;
 
-.navbar-menu li {
-  display: inline;
-}
+  button {
+    position: relative;
 
-.navbar-menu a {
-  font-family: 'Ubuntu', sans-serif;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  position: relative;
-  color: white;
-  text-decoration: none;
-  padding: 0.5rem 1rem;
-  font-size: 1rem;
-  transition: color 0.3s ease;
-}
+    &::after {
+      position: absolute;
+      right: 14px;
+      bottom: 6px;
+      left: 14px;
+      height: 2px;
+      background: var(--brass);
+      content: '';
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease-out;
+    }
+  }
 
-.navbar-menu a::after {
-  content: '';
-  position: absolute;
-  width: 0;
-  height: 2px;
-  display: block;
-  margin-top: 5px;
-  left: 50%;
-  background: #16f2b3;
-  transition: width 0.3s ease, left 0.3s ease;
-  transform: translateX(-50%);
-  transform-origin: center;
-}
+  .active {
+    color: var(--ink);
 
-.navbar-menu a:hover::after {
-  width: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.navbar-menu a:hover {
-  color: #ec4899;
-}
-.name {
-  display: flex;
-  align-items: center;
-  > mat-icon {
-    margin-left: 10px;
+    &::after {
+      transform: scaleX(1);
+    }
   }
 }
-.hamburger-menu {
-  display: none;
-  align-items: baseline;
-  justify-content: space-between;
-  color: #16f2b3;
-  font-size: 32px;
 
-  cursor: pointer;
-  span {
-    height: 3px;
-    width: 25px;
-    background: white;
-    margin: 4px 0;
-    transition: 0.4s;
+.menu-toggle {
+  display: none;
+  align-items: center;
+  margin-right: -14px;
+  color: var(--ink);
+
+  svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
   }
 }
 
 .mobile-menu {
-  display: none;
-  position: fixed;
-  top: 0;
-  right: 0;
-  height: 100%;
-  width: 250px;
-  background: #333;
-  padding-top: 60px;
-  transform: translateX(100%);
-  transition: transform 0.3s ease;
-  z-index: 999;
-  ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    li {
-      padding: 1rem;
-      a {
-        font-family: 'Ubuntu', sans-serif;
-        letter-spacing: 1.2px;
-        text-transform: uppercase;
-        color: white;
-        text-decoration: none;
-        font-size: 1.2rem;
-        display: block;
-        transition: color 0.3s ease;
-        &:hover {
-          color: #ec4899;
-        }
-      }
-    }
-  }
-}
-.mobile-menu.active {
-  display: block;
-  transform: translateX(0);
-}
-
-.close-menu {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  cursor: pointer;
-  color: white;
-  padding: 20px;
+  inset: 100% 0 auto;
+  padding: 8px 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+
+  ul {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+    color: var(--ink);
+    text-align: left;
+  }
 }
 
 @media (max-width: 768px) {
   .navbar-menu {
     display: none;
   }
-  .hamburger-menu {
+
+  .menu-toggle {
     display: flex;
   }
 }
 
-@media (344px <= width <= 380px) {
-  .name {
-    display: flex;
-    > span {
-      font-size: 1.1rem;
-    }
-
-    > mat-icon {
-      color: #16f2b3;
-      margin-left: 10px;
-    }
-  }
-}
-
-@media (381px <= width <= 728px) {
-  .name {
-    display: flex;
-    > span {
-      font-size: 1.5rem;
-    }
-
-    > mat-icon {
-      color: #16f2b3;
-      margin-left: 10px;
-    }
+@media (min-width: 769px) {
+  .mobile-menu {
+    display: none;
   }
 }

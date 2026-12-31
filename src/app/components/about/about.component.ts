@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
-import { MatCardModule } from '@angular/material/card';
+
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [MatCardModule],
+  imports: [RevealDirective],
   templateUrl: './about.component.html',
   styleUrl: './about.component.scss',
 })

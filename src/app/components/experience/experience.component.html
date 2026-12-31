@@ -1,7 +1,25 @@
-<ngx-timeline
-  class="animate__animated animate__fadeIn animate__delay-.5s"
-  [events]="events"
-  [reverseOrder]="true"
-  [enableAnimation]="true"
-  [langCode]="'pt'"
-></ngx-timeline>
+<ol class="wrap">
+  @for (event of events; track event.period) {
+  <li class="job">
+    <span class="marker" aria-hidden="true"></span>
+    <span class="period">{{ event.period }}</span>
+    <div appReveal>
+      <h3>{{ event.company }}</h3>
+      <p class="role">{{ event.role }}</p>
+      <p>{{ event.description }}</p>
+      @if (event.highlights.length) {
+      <ul class="highlights">
+        @for (item of event.highlights; track item) {
+        <li>{{ item }}</li>
+        }
+      </ul>
+      }
+      <ul class="tags">
+        @for (item of event.stack; track item) {
+        <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+  </li>
+  }
+</ol>

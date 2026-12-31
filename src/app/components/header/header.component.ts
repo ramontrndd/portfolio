@@ -1,31 +1,49 @@
-import { CommonModule } from '@angular/common';
-import { Component, HostListener, ElementRef, inject } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatButtonToggleModule } from '@angular/material/button-toggle';
-import { MatIconModule } from '@angular/material/icon';
-import { MatToolbar } from '@angular/material/toolbar';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  HostListener,
+  NgZone,
+  OnDestroy,
+  signal,
+} from '@angular/core';
+
 import { ScrollBehaviorService } from '../../services/scroll-behavior.service';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [
-    MatButtonModule,
-    MatToolbar,
-    MatButtonToggleModule,
-    MatIconModule,
-    CommonModule,
-  ],
+  imports: [],
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
 })
-export class HeaderComponent {
+export class HeaderComponent implements AfterViewInit, OnDestroy {
+  readonly sections = [
+    { id: 'experience', label: 'Experiência' },
+    { id: 'project', label: 'Projetos' },
+    { id: 'skills', label: 'Competências' },
+    { id: 'about', label: 'Sobre mim' },
+  ];
+  readonly activeSection = signal('');
   isMobileMenuActive = false;
-  private scrollService = inject(ScrollBehaviorService);
+
+  private readonly onScroll = () => this.updateActiveSection();
+
   constructor(
     private eRef: ElementRef,
-    private scrollBehavior: ScrollBehaviorService
+    private scrollBehavior: ScrollBehaviorService,
+    private zone: NgZone
   ) {}
+
+  ngAfterViewInit(): void {
+    this.zone.runOutsideAngular(() =>
+      addEventListener('scroll', this.onScroll, { passive: true })
+    );
+  }
+
+  ngOnDestroy(): void {
+    removeEventListener('scroll', this.onScroll);
+  }
 
   toggleMobileMenu(): void {
     this.isMobileMenuActive = !this.isMobileMenuActive;
@@ -33,6 +51,11 @@ export class HeaderComponent {
 
   closeMobileMenu(): void {
     this.isMobileMenuActive = false;
+  }
+
+  goTo(section: string): void {
+    this.scrollBehavior.scrollToSection(section);
+    this.closeMobileMenu();
   }
 
   @HostListener('document:click', ['$event'])
@@ -45,23 +68,12 @@ export class HeaderComponent {
     }
   }
 
-  scrollToTecnology(): void {
-    this.scrollBehavior.scrollToSection('project');
-    this.closeMobileMenu();
-  }
-
-  scrolToExperience(): void {
-    this.scrollBehavior.scrollToSection('experience');
-    this.closeMobileMenu();
-  }
-
-  scrollToAbout(): void {
-    this.scrollBehavior.scrollToSection('about');
-    this.closeMobileMenu();
-  }
-
-  scrolToContact(): void {
-    this.scrollBehavior.scrollToSection('contact');
-    this.closeMobileMenu();
+  /** A seção ativa é a última cujo título já passou do terço superior da tela. */
+  private updateActiveSection(): void {
+    const passed = this.sections.filter(({ id }) => {
+      const top = document.querySelector(`.${id}`)?.getBoundingClientRect().top;
+      return top !== undefined && top < innerHeight / 3;
+    });
+    this.activeSection.set(passed.at(-1)?.id ?? '');
   }
 }

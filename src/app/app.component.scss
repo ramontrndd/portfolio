@@ -1,0 +1,15 @@
+footer {
+  margin-top: 96px;
+  padding: 40px 0;
+  background: var(--panel);
+  color: #fff;
+  font-weight: 600;
+
+  .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+}

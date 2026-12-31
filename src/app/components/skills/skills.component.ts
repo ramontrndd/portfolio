@@ -1,113 +1,58 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 
-import { Card } from '../../shared/models/Card';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 @Component({
   selector: 'app-skills',
   standalone: true,
-  imports: [],
+  imports: [RevealDirective],
   templateUrl: './skills.component.html',
   styleUrls: ['./skills.component.scss'],
 })
-export class SkillsComponent implements OnInit {
-  cardSKills: Card[] = [
+export class SkillsComponent {
+  groups: { title: string; items: string[] }[] = [
     {
-      title: 'Java',
-      image:
-        'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg',
+      title: 'Back-End',
+      items: [
+        'Java',
+        'Spring Boot',
+        'JPA',
+        'JDBC',
+        'Node.js',
+        'APIs REST',
+        'Microsserviços',
+        'Arquitetura Hexagonal',
+      ],
     },
     {
-      title: 'Spring Boot',
-      image:
-        'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg',
+      title: 'Front-End',
+      items: ['Angular', 'React', 'Next.js', 'TypeScript', 'RxJS'],
     },
     {
-      title: 'React',
-      image:
-        'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg',
+      title: 'Cloud e DevOps',
+      items: ['AWS', 'Docker', 'Kubernetes', 'CI/CD', 'Grafana'],
     },
     {
-      title: 'Next.js',
-      image:
-        'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg',
+      title: 'Mensageria',
+      items: ['Apache Kafka', 'Amazon SQS', 'Amazon SNS', 'RabbitMQ'],
     },
     {
-      title: 'Angular',
-      image:
-        'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg',
+      title: 'Dados',
+      items: ['PostgreSQL', 'MySQL', 'Apache Spark', 'Parquet'],
     },
     {
-      title: 'Docker',
-      image:
-        'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg',
+      title: 'Testes',
+      items: ['JUnit', 'Mockito', 'Testcontainers'],
     },
     {
-      title: 'Node.js',
-      image:
-        'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg',
-    },
-    {
-      title: 'MySQL',
-      image:
-        'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg',
-    },
-    {
-      title: 'HTML',
-      image:
-        'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg',
-    },
-    {
-      title: 'CSS',
-      image:
-        'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg',
-    },
-    {
-      title: 'JavaScript',
-      image:
-        'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg',
-    },
-    {
-      title: 'Tailwind CSS',
-      image:
-        'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg',
-    },
-    {
-      title: 'Git',
-      image:
-        'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg',
-    },
-    {
-      title: 'GitHub',
-      image: 'github-brands-solid.svg',
-    },
-    {
-      title: 'Bootstrap',
-      image:
-        'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg',
-    },
-    {
-      title: 'TypeScript',
-      image:
-        'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg',
+      title: 'IA aplicada',
+      items: [
+        'RAG',
+        'Engenharia de Prompt',
+        'Claude Code',
+        'Kiro',
+        'Specification-Driven Development',
+      ],
     },
   ];
-
-  @ViewChild('carouselInner') carouselInner!: ElementRef;
-
-  ngOnInit() {
-    // Duplicate the items to create an infinite scroll effect
-    this.cardSKills = [...this.cardSKills, ...this.cardSKills];
-  }
-
-  pauseAnimation() {
-    if (this.carouselInner) {
-      this.carouselInner.nativeElement.style.animationPlayState = 'paused';
-    }
-  }
-
-  resumeAnimation() {
-    if (this.carouselInner) {
-      this.carouselInner.nativeElement.style.animationPlayState = 'running';
-    }
-  }
 }
