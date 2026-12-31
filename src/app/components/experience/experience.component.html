@@ -2,7 +2,7 @@
   @for (event of events; track event.period) {
   <li class="job">
     <span class="marker" aria-hidden="true"></span>
-    <span class="period">{{ event.period }}</span>
+    <span class="period" appReveal>{{ event.period }}</span>
     <div appReveal>
       <h3>{{ event.company }}</h3>
       <p class="role">{{ event.role }}</p>

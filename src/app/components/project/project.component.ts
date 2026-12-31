@@ -63,14 +63,17 @@ export class ProjectComponent {
       label: ['Angular', 'Node.js', 'Express', 'MySQL', 'Docker'],
       links: [
         {
+          kind: 'demo',
           text: 'Ver demo',
           url: 'https://ramontrndd.github.io/cafe-management-front/',
         },
         {
+          kind: 'code',
           text: 'Código do front',
           url: 'https://github.com/ramontrndd/cafe-management-front',
         },
         {
+          kind: 'code',
           text: 'Código do back',
           url: 'https://github.com/ramontrndd/cafe-management-backend',
         },
@@ -85,14 +88,17 @@ export class ProjectComponent {
       label: ['Angular', 'Node.js', 'Express', 'MySQL', 'JWT'],
       links: [
         {
+          kind: 'demo',
           text: 'Ver demo',
           url: 'https://ramontrndd.github.io/login-screen/',
         },
         {
+          kind: 'code',
           text: 'Código do front',
           url: 'https://github.com/ramontrndd/login-screen',
         },
         {
+          kind: 'code',
           text: 'Código do back',
           url: 'https://github.com/ramontrndd/login-backend',
         },

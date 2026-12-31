@@ -1,4 +1,5 @@
 export interface ProjectLink {
+  kind: 'demo' | 'code';
   text: string;
   url: string;
 }

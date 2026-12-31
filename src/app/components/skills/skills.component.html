@@ -1,7 +1,14 @@
-<div class="wrap">
+<div class="wrap grid">
   @for (group of groups; track group.title) {
-  <section appReveal>
-    <h3>{{ group.title }}</h3>
+  <section class="card" appReveal>
+    <h3>
+      <span class="icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path [attr.d]="group.icon" />
+        </svg>
+      </span>
+      {{ group.title }}
+    </h3>
     <ul>
       @for (item of group.items; track item) {
       <li>{{ item }}</li>

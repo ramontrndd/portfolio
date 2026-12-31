@@ -1,39 +1,117 @@
-section {
+// Seis colunas: 3+3 na primeira linha, 2+2+2 na segunda, 2+4 na terceira.
+.grid {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  align-items: baseline;
-  gap: 8px 24px;
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  --chip: var(--bg);
+  --chip-line: var(--line);
+  --tile: var(--accent-soft);
+  --tile-ink: var(--accent);
+
+  grid-column: span 2;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+
+  &:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+
+  &:last-child {
+    grid-column: span 4;
+  }
+
+  // Back-End é a especialidade, então ganha o cartão escuro.
+  &:first-child {
+    --chip: #23353f;
+    --chip-line: #3a4e5a;
+    --tile: #2b434f;
+    --tile-ink: #8fd0e3;
+
+    border-color: var(--panel);
+    background: var(--panel);
+    color: #fff;
+  }
+
+  &:hover .icon {
+    background: var(--tile-ink);
+    color: var(--tile);
+  }
 }
 
 h3 {
-  color: var(--muted);
-  font-size: 1rem;
-  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  background: var(--tile);
+  color: var(--tile-ink);
+  transition: background-color 0.25s, color 0.25s;
+}
+
+svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 28px;
+  gap: 8px;
 }
 
 li {
-  font-size: 1.2rem;
+  padding: 7px 13px;
+  border: 1px solid var(--chip-line);
+  border-radius: var(--radius);
+  background: var(--chip);
   font-weight: 500;
+  transition: border-color 0.2s, transform 0.2s;
+
+  &:hover {
+    border-color: var(--tile-ink);
+    transform: translateY(-2px);
+  }
 }
 
-@media (max-width: 700px) {
-  section {
+@media (max-width: 900px) {
+  .card,
+  .card:last-child {
+    grid-column: span 3;
+  }
+
+  .card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
   }
 
-  ul {
-    gap: 4px 20px;
-  }
-
-  li {
-    font-size: 1.1rem;
+  .card:nth-child(n) {
+    grid-column: 1;
+    padding: 20px;
   }
 }
